@@ -1,0 +1,64 @@
+
+.about-section {
+  max-width: 1120px;
+  margin: auto;
+  padding: 100px 40px;
+}
+
+.section-label {
+  color: #5267e8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-bottom: 22px;
+}
+
+.about-section h2 {
+  font-size: 42px;
+  letter-spacing: -1.5px;
+  margin-bottom: 25px;
+}
+
+.about-section h2 span {
+  color: #5267e8;
+}
+
+.about-description {
+  max-width: 750px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-info {
+  display: flex;
+  gap: 70px;
+  margin-top: 45px;
+  flex-wrap: wrap;
+}
+
+.about-info h3 {
+  font-size: 30px;
+  color: #5267e8;
+  margin-bottom: 8px;
+}
+
+.about-info p {
+  font-size: 13px;
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 70px 24px;
+  }
+
+  .about-section h2 {
+    font-size: 32px;
+  }
+
+  .about-info {
+    gap: 30px;
+  }
+}
