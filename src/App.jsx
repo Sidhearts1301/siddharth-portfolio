@@ -61,19 +61,23 @@ function App() {
                 OPEN TO OPPORTUNITIES
               </p>
 
-              <h1>
-  Hi, I'm <span>Siddharth Shukla.</span>
-  <br />
-  Turning "what if?" into "it works."
-</h1>
+              
+              <h1 className="hero-title">
+                Hi, I'm <span>Siddharth Shukla.</span>
+                <br />
+                <span className="hero-tagline">
+                  Turning "what if?" into "it works."
+                </span>
+              </h1>
 
-<p className="hero-description">
-  I'm an MCA student and aspiring software developer
-  with a strong interest in Full-Stack Development and
-  Artificial Intelligence. I enjoy turning ideas into
-  practical software solutions through curiosity,
-  creativity and code.
-</p>
+              <p className="hero-description">
+                I'm an MCA student and aspiring software developer
+                with a strong interest in Full-Stack Development and
+                Artificial Intelligence. I enjoy turning ideas into
+                practical software solutions through curiosity,
+                creativity and code.
+              </p>
+
 
               <div className="hero-actions">
 
@@ -110,7 +114,7 @@ function App() {
           {/* Hero Footer */}
           <div className="hero-footer">
             <span>BASED IN KANPUR, INDIA</span>
-            <span>REACT · JAVASCRIPT · PYTHON · AI</span>
+            <span>REACT · JAVASCRIPT · PYTHON · AI ·JAVA ·MYSQL </span>
           </div>
 
         </section>
