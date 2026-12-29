@@ -707,3 +707,70 @@
     flex-direction: column;
   }
 }
+
+/* =====================================
+   GLOBAL FINAL POLISH
+===================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 25px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.app-shell img {
+  max-width: 100%;
+}
+
+.app-shell a:focus-visible,
+.app-shell button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.app-shell button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Consistent selection colour */
+
+.app-shell ::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Avoid horizontal overflow on small screens */
+
+@media (max-width: 480px) {
+  .app-shell {
+    width: 100%;
+  }
+
+  .hero h1 {
+    overflow-wrap: break-word;
+  }
+
+  .project-showcase-card,
+  .about-community-card {
+    min-width: 0;
+  }
+}
+
+/* Reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

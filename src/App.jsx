@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Moon,
@@ -19,8 +19,26 @@ import "./App.css";
 import "./components/Sections.css";
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false);
 
+  // Theme State
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("portfolio-theme") === "dark";
+  });
+
+  // Persist Theme Preference
+  useEffect(() => {
+    localStorage.setItem(
+      "portfolio-theme",
+      darkMode ? "dark" : "light"
+    );
+
+    document.body.style.backgroundColor = darkMode
+      ? "#111318"
+      : "#fafaf8";
+
+  }, [darkMode]);
+
+  // Toggle Theme
   const toggleTheme = () => {
     setDarkMode((currentMode) => !currentMode);
   };
@@ -61,7 +79,6 @@ function App() {
                 OPEN TO OPPORTUNITIES
               </p>
 
-              
               <h1 className="hero-title">
                 Hi, I'm <span>Siddharth Shukla.</span>
                 <br />
@@ -77,7 +94,6 @@ function App() {
                 practical software solutions through curiosity,
                 creativity and code.
               </p>
-
 
               <div className="hero-actions">
 
@@ -114,7 +130,7 @@ function App() {
           {/* Hero Footer */}
           <div className="hero-footer">
             <span>BASED IN KANPUR, INDIA</span>
-            <span>REACT · JAVASCRIPT · PYTHON · AI ·JAVA ·MYSQL </span>
+            <span>REACT · JAVASCRIPT · PYTHON · AI · JAVA · MYSQL</span>
           </div>
 
         </section>

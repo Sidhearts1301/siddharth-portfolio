@@ -1,17 +1,20 @@
 
 /* ==========================================
-   ABOUT SECTION - MODERN DEVELOPER
+   ABOUT SECTION — COMPLETE STYLESHEET
 ========================================== */
 
 .about-section {
+  width: 100%;
   max-width: 1120px;
-  margin: auto;
+  margin: 0 auto;
   padding: 100px 40px;
   color: var(--text);
 }
 
 
-/* INTRODUCTION */
+/* ==========================================
+   INTRODUCTION
+========================================== */
 
 .about-intro {
   max-width: 930px;
@@ -64,9 +67,12 @@
 }
 
 
-/* COMMON SECTION BLOCKS */
+/* ==========================================
+   COMMON SECTION BLOCKS
+========================================== */
 
 .about-block {
+  width: 100%;
   margin-top: 90px;
   padding-top: 50px;
   border-top: 1px solid var(--border);
@@ -84,6 +90,7 @@
   color: var(--accent);
   font-weight: 700;
   padding-top: 7px;
+  flex-shrink: 0;
 }
 
 .about-kicker {
@@ -100,56 +107,137 @@
   font-size: clamp(26px, 4vw, 36px);
   letter-spacing: -1.1px;
   line-height: 1.3;
+  margin: 0;
 }
 
 
-/* TECHNOLOGY JOURNEY */
+/* ==========================================
+   MY JOURNEY WITH TECHNOLOGY
+========================================== */
 
 .about-technology-content {
   padding-left: 38px;
   max-width: 1000px;
 }
 
-.about-project-summaries {
-  margin-top: 35px;
-  border-top: 1px solid var(--border);
+.journey-intro {
+  max-width: 850px;
+  margin-bottom: 30px;
 }
 
-.about-project-item {
+.journey-timeline {
+  position: relative;
+  margin-top: 30px;
+}
+
+.journey-timeline::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 12px;
+  bottom: 25px;
+  width: 1px;
+  background: var(--border);
+}
+
+.journey-item {
+  position: relative;
   display: grid;
-  grid-template-columns: 55px 1fr;
+  grid-template-columns: 36px minmax(0, 1fr);
   gap: 20px;
-  padding: 27px 0;
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 30px;
 }
 
-.about-project-index {
+.journey-marker {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--page-bg);
   color: var(--accent);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
-.about-project-item h4,
-.about-experience-card h4,
-.about-community-card h4 {
-  color: var(--text);
-  font-size: 19px;
-  margin-bottom: 12px;
-  letter-spacing: -0.3px;
+.journey-card {
+  min-width: 0;
+  padding: 3px 0 24px;
+  border-bottom: 1px solid var(--border);
 }
 
-.about-project-item p,
-.about-experience-card p,
-.about-value-card p,
-.about-hobby-card p,
-.about-community-card p {
+.journey-stage {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.journey-period {
+  color: var(--soft-muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.journey-card h4,
+.journey-present h4 {
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.journey-description,
+.journey-present > p:not(.about-kicker) {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.9;
+  margin-bottom: 13px;
+}
+
+.journey-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.journey-tags span {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--tag-bg);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.journey-present {
+  margin: 10px 0 0 56px;
+  padding: 24px 26px;
+  background: var(--soft-accent);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.journey-present blockquote {
+  margin: 18px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.85;
 }
 
 
-/* PROFESSIONAL EXPERIENCE */
+/* ==========================================
+   BEYOND THE CLASSROOM
+========================================== */
 
 .about-experience-content {
   padding-left: 38px;
@@ -170,6 +258,42 @@
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+.about-experience-card h4,
+.about-community-card h4 {
+  color: var(--text);
+  font-size: 19px;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+
+.about-experience-card p,
+.about-value-card p,
+.about-hobby-card p,
+.about-community-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.about-experience-ending {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+/* ==========================================
+   COMMON CARD HOVER
+========================================== */
+
+.about-experience-card,
+.about-hobby-card,
+.about-community-card,
+.about-value-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
 .about-experience-card:hover,
 .about-hobby-card:hover,
 .about-community-card:hover,
@@ -187,13 +311,10 @@
   margin-bottom: 25px;
 }
 
-.about-experience-card h4,
-.about-community-card h4 {
-  font-size: 23px;
-}
 
-
-/* PERSONAL VALUES */
+/* ==========================================
+   WHAT DRIVES ME — PERSONAL VALUES
+========================================== */
 
 .about-values-content {
   padding-left: 38px;
@@ -207,11 +328,11 @@
 }
 
 .about-value-card {
+  min-width: 0;
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--surface);
-  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .about-value-card > span {
@@ -230,6 +351,7 @@
 
 .about-value-card p {
   font-size: 12px;
+  margin: 0;
 }
 
 .about-learning-note {
@@ -248,7 +370,9 @@
 }
 
 
-/* HOBBIES */
+/* ==========================================
+   BEYOND THE SCREEN — HOBBIES
+========================================== */
 
 .about-hobbies-content {
   padding-left: 38px;
@@ -262,12 +386,12 @@
 }
 
 .about-hobby-card {
+  min-width: 0;
   min-height: 190px;
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .about-hobby-symbol {
@@ -290,6 +414,10 @@
   margin-bottom: 9px;
 }
 
+.about-hobby-card p {
+  margin: 0;
+}
+
 .about-hobbies-ending {
   color: var(--muted);
   font-size: 13px;
@@ -297,7 +425,9 @@
 }
 
 
-/* COMMUNITY ORGANISATIONS */
+/* ==========================================
+   GIVING BACK — COMMUNITY
+========================================== */
 
 .about-community-content {
   padding-left: 38px;
@@ -313,11 +443,11 @@
 .about-community-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 25px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .about-community-card .about-card-label {
@@ -335,7 +465,9 @@
 }
 
 
-/* COMMUNITY RECOGNITION */
+/* ==========================================
+   COMMUNITY RECOGNITION
+========================================== */
 
 .about-recognition {
   margin-top: 22px;
@@ -353,7 +485,9 @@
 }
 
 
-/* COMMUNITY GALLERY HEADING */
+/* ==========================================
+   COMMUNITY GALLERY
+========================================== */
 
 .about-gallery-heading {
   display: flex;
@@ -380,9 +514,6 @@
   font-weight: 600;
   letter-spacing: 1.2px;
 }
-
-
-/* EIGHT-PHOTO COMMUNITY GALLERY */
 
 .about-community-gallery {
   display: grid;
@@ -430,7 +561,61 @@
 }
 
 
-/* WHAT'S NEXT */
+/* ==========================================
+   COMMUNITY QUOTES
+========================================== */
+
+.about-quotes {
+  margin-top: 45px;
+}
+
+.about-quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-quote-card {
+  padding: 22px 24px;
+  background: var(--soft-accent);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.about-quote-mark {
+  display: block;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 35px;
+  line-height: 1;
+}
+
+.about-quote-card blockquote {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.85;
+  margin: 10px 0 15px;
+}
+
+.about-quote-card p {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.about-community-ending {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+/* ==========================================
+   WHAT I'M LOOKING FORWARD TO
+========================================== */
 
 .about-future {
   margin-top: 100px;
@@ -465,10 +650,11 @@
 }
 
 
-/* TABLET */
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
 
 @media (max-width: 950px) {
-
   .about-community-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -476,26 +662,25 @@
   .about-community-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
 }
 
 @media (max-width: 850px) {
-
-  .about-values-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .about-section {
+    padding: 85px 30px;
   }
 
+  .about-values-grid,
   .about-hobbies-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
 
-/* MOBILE */
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
 
 @media (max-width: 700px) {
-
   .about-section {
     padding: 75px 24px;
   }
@@ -531,27 +716,44 @@
     padding-left: 0;
   }
 
-  .about-project-item {
-    grid-template-columns: 32px 1fr;
-    gap: 12px;
-    padding: 22px 0;
-  }
-
   .about-experience-grid,
   .about-community-grid {
     grid-template-columns: 1fr;
   }
 
-  .about-values-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .about-values-grid,
   .about-hobbies-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-hobby-card {
     min-height: auto;
+  }
+
+  .journey-timeline::before {
+    left: 14px;
+  }
+
+  .journey-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 14px;
+    padding-bottom: 25px;
+  }
+
+  .journey-marker {
+    width: 30px;
+    height: 30px;
+    font-size: 10px;
+  }
+
+  .journey-card h4,
+  .journey-present h4 {
+    font-size: 17px;
+  }
+
+  .journey-present {
+    margin-left: 44px;
+    padding: 19px;
   }
 
   .about-community-gallery {
@@ -563,6 +765,10 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .about-quotes-grid {
+    grid-template-columns: 1fr;
   }
 
   .about-future {
@@ -578,15 +784,21 @@
     font-size: 16px;
     line-height: 1.6;
   }
-
 }
 
 
-/* SMALL MOBILE SCREENS */
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
 
 @media (max-width: 380px) {
+  .about-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 
-  .about-values-grid {
+  .about-values-grid,
+  .about-hobbies-grid {
     grid-template-columns: 1fr;
   }
 
@@ -598,4 +810,7 @@
     font-size: 24px;
   }
 
+  .journey-present {
+    margin-left: 0;
+  }
 }
