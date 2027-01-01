@@ -1,11 +1,13 @@
 
 import { useEffect, useState } from "react";
+
 import {
   ArrowUpRight,
   X,
   ChevronLeft,
   ChevronRight,
-  Image as ImageIcon
+  Image as ImageIcon,
+  GitBranch
 } from "lucide-react";
 
 import "./Projects.css";
@@ -113,23 +115,32 @@ const projects = [
     number: "04",
     title: "Real-Time Drowsiness Detection",
     category: "COMPUTER VISION · AI",
-    status: "Prototype in Progress",
+    status: "Completed",
 
-    cover: null,
+    cover: "/Drowsiness-Detection/1.webp",
 
     abstract:
-      "An AI-powered computer vision concept exploring webcam-based facial landmark tracking and Eye Aspect Ratio (EAR) analysis to identify prolonged eye closure and trigger fatigue alerts.",
+      "A real-time driver drowsiness detection system built using Python and computer vision. The application analyses facial features and eye movements through a webcam to identify signs of drowsiness and trigger alerts, helping explore technology-assisted driver safety.",
 
     role:
-      "Exploring the feasibility and prototype development of real-time facial landmark tracking, Eye Aspect Ratio analysis and fatigue detection using Python and computer vision techniques.",
+      "Independently developed the Python application, implementing face detection, eye detection, drowsiness analysis and alert handling through modular code. Organised the project into separate components for better maintainability.",
 
     technologies: [
-      { category: "Programming", items: "Python" },
+      { category: "Programming", items: "Python 3" },
       { category: "Computer Vision", items: "OpenCV, MediaPipe" },
-      { category: "Detection Approach", items: "Facial Landmarks, Eye Aspect Ratio (EAR)" }
+      { category: "Detection", items: "Face Detection, Eye Detection, Eye Aspect Ratio (EAR)" },
+      { category: "Alert System", items: "Audio Alerts" },
+      { category: "Tools", items: "VS Code, Git, GitHub" }
     ],
 
-    screenshots: []
+    github: "https://github.com/Sidhearts1301/Drowsiness-Detection",
+
+    screenshots: [
+      { src: "/Drowsiness-Detection/1.webp", label: "Application Interface" },
+      { src: "/Drowsiness-Detection/2.webp", label: "Face Detection" },
+      { src: "/Drowsiness-Detection/3.webp", label: "Eye Detection" },
+      { src: "/Drowsiness-Detection/4.webp", label: "Drowsiness Detection" }
+    ]
   }
 
 ];
@@ -137,6 +148,7 @@ const projects = [
 
 // Safe image component
 function ProjectImage({ src, alt, className = "" }) {
+
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -162,6 +174,7 @@ function ProjectImage({ src, alt, className = "" }) {
 
 // Individual project card
 function ProjectCard({ project, onClick }) {
+
   return (
     <button
       type="button"
@@ -233,13 +246,17 @@ function ProjectDetails({ project, onClose }) {
   const activeScreenshot = screenshots[activeIndex];
 
   useEffect(() => {
+
     function handleKeyDown(event) {
+
       if (event.key === "Escape") {
         onClose();
       }
 
       if (event.key === "ArrowRight" && screenshots.length > 0) {
-        setActiveIndex((current) => (current + 1) % screenshots.length);
+        setActiveIndex((current) =>
+          (current + 1) % screenshots.length
+        );
       }
 
       if (event.key === "ArrowLeft" && screenshots.length > 0) {
@@ -258,10 +275,12 @@ function ProjectDetails({ project, onClose }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
+
   }, [onClose, screenshots.length]);
 
 
   return (
+
     <div
       className="project-detail-overlay"
       onClick={onClose}
@@ -276,6 +295,7 @@ function ProjectDetails({ project, onClose }) {
       >
 
         {/* Modal header */}
+
         <div className="project-detail-header">
 
           <div>
@@ -301,22 +321,27 @@ function ProjectDetails({ project, onClose }) {
         <div className="project-detail-body">
 
           {/* LEFT: SCREENSHOTS */}
+
           <div className="project-detail-gallery">
 
             <div className="project-detail-image">
 
               {activeScreenshot ? (
+
                 <ProjectImage
                   key={activeScreenshot.src}
                   src={activeScreenshot.src}
                   alt={activeScreenshot.label}
                 />
+
               ) : (
+
                 <div className="projects-placeholder">
                   <ImageIcon size={35} />
                   <h3>{project.title}</h3>
                   <p>Project screenshots coming soon</p>
                 </div>
+
               )}
 
             </div>
@@ -327,6 +352,7 @@ function ProjectDetails({ project, onClose }) {
             {screenshots.length > 0 && (
 
               <>
+
                 <div className="project-detail-image-caption">
 
                   <span>{activeScreenshot.label}</span>
@@ -371,7 +397,8 @@ function ProjectDetails({ project, onClose }) {
                     type="button"
                     onClick={() =>
                       setActiveIndex(
-                        (activeIndex - 1 + screenshots.length) % screenshots.length
+                        (activeIndex - 1 + screenshots.length) %
+                        screenshots.length
                       )
                     }
                     aria-label="Previous screenshot"
@@ -383,7 +410,9 @@ function ProjectDetails({ project, onClose }) {
                   <button
                     type="button"
                     onClick={() =>
-                      setActiveIndex((activeIndex + 1) % screenshots.length)
+                      setActiveIndex(
+                        (activeIndex + 1) % screenshots.length
+                      )
                     }
                     aria-label="Next screenshot"
                   >
@@ -394,12 +423,14 @@ function ProjectDetails({ project, onClose }) {
                 </div>
 
               </>
+
             )}
 
           </div>
 
 
           {/* RIGHT: PROJECT INFORMATION */}
+
           <div className="project-detail-information">
 
             <span className="project-detail-status">
@@ -475,6 +506,29 @@ function ProjectDetails({ project, onClose }) {
 
             </div>
 
+
+            {/* GitHub repository button */}
+
+            {project.github && (
+
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-github-link"
+                onClick={(event) => event.stopPropagation()}
+              >
+
+                <GitBranch size={18} />
+
+                <span>View Source Code</span>
+
+                <ArrowUpRight size={16} />
+
+              </a>
+
+            )}
+
           </div>
 
         </div>
@@ -487,7 +541,9 @@ function ProjectDetails({ project, onClose }) {
       </div>
 
     </div>
+
   );
+
 }
 
 
@@ -509,6 +565,7 @@ export default function Projects() {
         </h2>
 
         <div className="projects-heading-bottom">
+
           <p>
             A collection of ideas, experiments and applications
             reflecting my journey through software development,
@@ -516,6 +573,7 @@ export default function Projects() {
           </p>
 
           <span>04 SELECTED PROJECTS</span>
+
         </div>
 
       </div>
@@ -552,4 +610,5 @@ export default function Projects() {
     </section>
 
   );
+
 }
