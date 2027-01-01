@@ -12,16 +12,17 @@ import {
 
 import "./Projects.css";
 
+// =====================================
+// PROJECT DATA
+// =====================================
 
 const projects = [
-
   {
     id: "interview",
     number: "01",
     title: "Interview Confidence Checker",
     category: "FULL-STACK DEVELOPMENT · AI",
     status: "Completed",
-
     cover: "/interview-confidence-checker/q1.png",
 
     abstract:
@@ -48,14 +49,12 @@ const projects = [
     ]
   },
 
-
   {
     id: "reliable",
     number: "02",
     title: "RELY.ABLE",
     category: "ARTIFICIAL INTELLIGENCE · SRE",
     status: "Five-member Team Project",
-
     cover: "/reliable/dashboard.jpg",
 
     abstract:
@@ -81,14 +80,12 @@ const projects = [
     ]
   },
 
-
   {
     id: "little-world",
     number: "03",
     title: "Our Little World",
     category: "CREATIVE FRONTEND DEVELOPMENT",
     status: "Completed",
-
     cover: "/our-little%20world/home.png",
 
     abstract:
@@ -109,15 +106,13 @@ const projects = [
     ]
   },
 
-
   {
     id: "drowsiness",
     number: "04",
     title: "Real-Time Drowsiness Detection",
     category: "COMPUTER VISION · AI",
     status: "Completed",
-
-    cover: "/Drowsiness-Detection/1.webp",
+    cover: "/drowsiness-detection/1.webp",
 
     abstract:
       "A real-time driver drowsiness detection system built using Python and computer vision. The application analyses facial features and eye movements through a webcam to identify signs of drowsiness and trigger alerts, helping explore technology-assisted driver safety.",
@@ -136,20 +131,24 @@ const projects = [
     github: "https://github.com/Sidhearts1301/Drowsiness-Detection",
 
     screenshots: [
-      { src: "/Drowsiness-Detection/1.webp", label: "Application Interface" },
-      { src: "/Drowsiness-Detection/2.webp", label: "Face Detection" },
-      { src: "/Drowsiness-Detection/3.webp", label: "Eye Detection" },
-      { src: "/Drowsiness-Detection/4.webp", label: "Drowsiness Detection" }
+      { src: "/drowsiness-detection/1.webp", label: "Application Interface" },
+      { src: "/drowsiness-detection/2.webp", label: "Face Detection" },
+      { src: "/drowsiness-detection/3.webp", label: "Eye Detection" },
+      { src: "/drowsiness-detection/4.webp", label: "Drowsiness Detection" }
     ]
   }
-
 ];
 
+// =====================================
+// SAFE IMAGE COMPONENT
+// =====================================
 
-// Safe image component
 function ProjectImage({ src, alt, className = "" }) {
-
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (!src || failed) {
     return (
@@ -171,10 +170,11 @@ function ProjectImage({ src, alt, className = "" }) {
   );
 }
 
+// =====================================
+// PROJECT CARD
+// =====================================
 
-// Individual project card
 function ProjectCard({ project, onClick }) {
-
   return (
     <button
       type="button"
@@ -182,31 +182,18 @@ function ProjectCard({ project, onClick }) {
       onClick={() => onClick(project)}
       aria-label={`View details of ${project.title}`}
     >
-
       <div className="projects-card-image">
-
-        {project.cover ? (
-          <ProjectImage
-            src={project.cover}
-            alt={`${project.title} preview`}
-          />
-        ) : (
-          <div className="projects-placeholder">
-            <span>{project.number}</span>
-            <h3>{project.title}</h3>
-            <p>Prototype in Progress</p>
-          </div>
-        )}
+        <ProjectImage
+          src={project.cover}
+          alt={`${project.title} preview`}
+        />
 
         <span className="projects-card-open">
           <ArrowUpRight size={19} />
         </span>
-
       </div>
 
-
       <div className="projects-card-content">
-
         <div className="projects-card-meta">
           <span>{project.number} / PROJECT</span>
           <span>{project.status}</span>
@@ -229,37 +216,34 @@ function ProjectCard({ project, onClick }) {
           <span>EXPLORE PROJECT</span>
           <span>{project.screenshots.length} SCREENSHOTS</span>
         </div>
-
       </div>
-
     </button>
   );
 }
 
+// =====================================
+// PROJECT DETAILS MODAL
+// =====================================
 
-// Project details modal
 function ProjectDetails({ project, onClose }) {
-
   const [activeIndex, setActiveIndex] = useState(0);
 
   const screenshots = project.screenshots;
   const activeScreenshot = screenshots[activeIndex];
 
   useEffect(() => {
-
     function handleKeyDown(event) {
-
       if (event.key === "Escape") {
         onClose();
       }
 
-      if (event.key === "ArrowRight" && screenshots.length > 0) {
+      if (event.key === "ArrowRight") {
         setActiveIndex((current) =>
           (current + 1) % screenshots.length
         );
       }
 
-      if (event.key === "ArrowLeft" && screenshots.length > 0) {
+      if (event.key === "ArrowLeft") {
         setActiveIndex((current) =>
           (current - 1 + screenshots.length) % screenshots.length
         );
@@ -275,17 +259,13 @@ function ProjectDetails({ project, onClose }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-
   }, [onClose, screenshots.length]);
 
-
   return (
-
     <div
       className="project-detail-overlay"
       onClick={onClose}
     >
-
       <div
         className="project-detail-modal"
         role="dialog"
@@ -293,16 +273,13 @@ function ProjectDetails({ project, onClose }) {
         aria-labelledby="project-detail-title"
         onClick={(event) => event.stopPropagation()}
       >
-
-        {/* Modal header */}
+        {/* HEADER */}
 
         <div className="project-detail-header">
-
           <div>
             <span>
               {project.number} / PROJECT DETAILS
             </span>
-
             <p>{project.category}</p>
           </div>
 
@@ -314,60 +291,40 @@ function ProjectDetails({ project, onClose }) {
           >
             <X size={21} />
           </button>
-
         </div>
-
 
         <div className="project-detail-body">
 
-          {/* LEFT: SCREENSHOTS */}
+          {/* LEFT: IMAGE GALLERY */}
 
           <div className="project-detail-gallery">
-
             <div className="project-detail-image">
-
               {activeScreenshot ? (
-
                 <ProjectImage
                   key={activeScreenshot.src}
                   src={activeScreenshot.src}
                   alt={activeScreenshot.label}
                 />
-
               ) : (
-
                 <div className="projects-placeholder">
                   <ImageIcon size={35} />
                   <h3>{project.title}</h3>
                   <p>Project screenshots coming soon</p>
                 </div>
-
               )}
-
             </div>
 
-
-            {/* Screenshot thumbnails */}
-
             {screenshots.length > 0 && (
-
               <>
-
                 <div className="project-detail-image-caption">
-
                   <span>{activeScreenshot.label}</span>
-
                   <span>
                     {activeIndex + 1} / {screenshots.length}
                   </span>
-
                 </div>
 
-
                 <div className="project-detail-thumbnails">
-
                   {screenshots.map((image, index) => (
-
                     <button
                       type="button"
                       key={image.src}
@@ -378,21 +335,15 @@ function ProjectDetails({ project, onClose }) {
                       aria-label={`View ${image.label}`}
                       aria-pressed={activeIndex === index}
                     >
-
                       <ProjectImage
                         src={image.src}
                         alt={image.label}
                       />
-
                     </button>
-
                   ))}
-
                 </div>
 
-
                 <div className="project-detail-navigation">
-
                   <button
                     type="button"
                     onClick={() =>
@@ -401,7 +352,6 @@ function ProjectDetails({ project, onClose }) {
                         screenshots.length
                       )
                     }
-                    aria-label="Previous screenshot"
                   >
                     <ChevronLeft size={17} />
                     Previous
@@ -414,25 +364,18 @@ function ProjectDetails({ project, onClose }) {
                         (activeIndex + 1) % screenshots.length
                       )
                     }
-                    aria-label="Next screenshot"
                   >
                     Next
                     <ChevronRight size={17} />
                   </button>
-
                 </div>
-
               </>
-
             )}
-
           </div>
-
 
           {/* RIGHT: PROJECT INFORMATION */}
 
           <div className="project-detail-information">
-
             <span className="project-detail-status">
               {project.status}
             </span>
@@ -441,45 +384,27 @@ function ProjectDetails({ project, onClose }) {
               {project.title}
             </h2>
 
-
-            {/* Abstract */}
-
             <div className="project-detail-section">
-
               <span className="project-detail-label">
                 PROJECT ABSTRACT
               </span>
-
               <p>{project.abstract}</p>
-
             </div>
 
-
-            {/* My role */}
-
             <div className="project-detail-section">
-
               <span className="project-detail-label">
                 MY ROLE & CONTRIBUTION
               </span>
-
               <p>{project.role}</p>
-
             </div>
 
-
-            {/* Technology table */}
-
             <div className="project-detail-section">
-
               <span className="project-detail-label">
                 TECHNOLOGY STACK
               </span>
 
               <div className="project-tech-table-wrapper">
-
                 <table className="project-tech-table">
-
                   <thead>
                     <tr>
                       <th>Category</th>
@@ -488,29 +413,20 @@ function ProjectDetails({ project, onClose }) {
                   </thead>
 
                   <tbody>
-
                     {project.technologies.map((tech) => (
-
                       <tr key={tech.category}>
                         <td>{tech.category}</td>
                         <td>{tech.items}</td>
                       </tr>
-
                     ))}
-
                   </tbody>
-
                 </table>
-
               </div>
-
             </div>
 
-
-            {/* GitHub repository button */}
+            {/* GITHUB LINK - ONLY WHEN AVAILABLE */}
 
             {project.github && (
-
               <a
                 href={project.github}
                 target="_blank"
@@ -518,46 +434,33 @@ function ProjectDetails({ project, onClose }) {
                 className="project-github-link"
                 onClick={(event) => event.stopPropagation()}
               >
-
                 <GitBranch size={18} />
-
                 <span>View Source Code</span>
-
                 <ArrowUpRight size={16} />
-
               </a>
-
             )}
-
           </div>
-
         </div>
-
 
         <div className="project-detail-bottom">
           Press ESC or click outside to close
         </div>
-
       </div>
-
     </div>
-
   );
-
 }
 
+// =====================================
+// MAIN PROJECTS SECTION
+// =====================================
 
-// Main projects section
 export default function Projects() {
-
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-
     <section className="projects-section" id="projects">
 
       <div className="projects-heading">
-
         <p>SELECTED WORK / 2025–2026</p>
 
         <h2>
@@ -565,7 +468,6 @@ export default function Projects() {
         </h2>
 
         <div className="projects-heading-bottom">
-
           <p>
             A collection of ideas, experiments and applications
             reflecting my journey through software development,
@@ -573,42 +475,26 @@ export default function Projects() {
           </p>
 
           <span>04 SELECTED PROJECTS</span>
-
         </div>
-
       </div>
 
-
-      {/* Clickable cards */}
-
       <div className="projects-grid">
-
         {projects.map((project) => (
-
           <ProjectCard
             key={project.id}
             project={project}
             onClick={setSelectedProject}
           />
-
         ))}
-
       </div>
 
-
-      {/* Project detail modal */}
-
       {selectedProject && (
-
         <ProjectDetails
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
-
       )}
 
     </section>
-
   );
-
 }
